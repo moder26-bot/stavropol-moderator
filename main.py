@@ -110,4 +110,27 @@ async def webhook(request: Request):
             await delete_message(message_id)
             break
 
-    return {"ok": True}
+    return {"ok": True} 
+@app.on_event("startup")
+async def register_max_webhook():
+    if not BOT_TOKEN or not WEBHOOK_SECRET:
+        print("ОШИБКА: нет токена или секрета MAX")
+        return
+
+    url = "https://stavropol-moderator.onrender.com/webhook"
+
+    payload = {
+        "url": url,
+        "update_types": ["message_created"],
+        "secret": WEBHOOK_SECRET
+    }
+
+    async with httpx.AsyncClient(timeout=20) as client:
+        response = await client.post(
+            f"{MAX_API}/subscriptions",
+            json=payload,
+            headers={"Authorization": BOT_TOKEN}
+        )
+
+        print("Регистрация MAX:", response.status_code)
+        print("Ответ MAX:", response.text)
