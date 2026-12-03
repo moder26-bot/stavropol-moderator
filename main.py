@@ -62,13 +62,18 @@ def is_blocked(url):
     return False
 
 
-async with httpx.AsyncClient(
-    timeout=15,
-    verify=certifi.where()
-) as client:
-    if not BOT_TOKEN:
-        raise RuntimeError("MAX_BOT_TOKEN не настроен")
-    response = await client.delete(
+    async with httpx.AsyncClient(
+        timeout=20,
+        verify=certifi.where()
+    ) as client:
+        response = await client.post(
+            f"{MAX_API}/subscriptions",
+            json=payload,
+            headers={"Authorization": BOT_TOKEN}
+        )
+
+    print("Регистрация MAX:", response.status_code)
+    print("Ответ MAX:", response.text)
     
             f"{MAX_API}/messages",
             params={"message_id": message_id},
