@@ -62,7 +62,7 @@ def is_blocked(url):
     return False
 
 
-    async def delete_message(message_id):
+async def delete_message(message_id):
     if not BOT_TOKEN:
         raise RuntimeError("MAX_BOT_TOKEN не настроен")
 
