@@ -67,8 +67,8 @@ async def delete_message(message_id):
         raise RuntimeError("MAX_BOT_TOKEN не настроен")
 
     async with httpx.AsyncClient(
-        timeout=15,
-        verify=certifi.where()
+    timeout=20
+) as client:
     ) as client:
         response = await client.delete(
             f"{MAX_API}/messages",
@@ -130,9 +130,8 @@ async def register_max_webhook():
         "secret": WEBHOOK_SECRET
     }
     async with httpx.AsyncClient(
-        timeout=20,
-        verify=certifi.where()
-    ) as client:
+    timeout=20
+) as client:
         response = await client.post(
             f"{MAX_API}/subscriptions",
             json=payload,
