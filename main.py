@@ -81,18 +81,7 @@ def is_blocked(url):
         if result.get("success") is False:
             raise RuntimeError(str(result))
 
-    print("Регистрация MAX:", response.status_code)
-    print("Ответ MAX:", response.text)
     
-            f"{MAX_API}/messages",
-            params={"message_id": message_id},
-            headers={"Authorization": BOT_TOKEN},
-    )
-    response.raise_for_status()
-    result = response.json()
-
-    if result.get("success") is False:
-        raise RuntimeError(str(result))
 
 
 @app.get("/")
