@@ -68,17 +68,17 @@ async with httpx.AsyncClient(
 ) as client:
     if not BOT_TOKEN:
         raise RuntimeError("MAX_BOT_TOKEN не настроен")
-response = await client.delete(
+    response = await client.delete(
     
             f"{MAX_API}/messages",
             params={"message_id": message_id},
             headers={"Authorization": BOT_TOKEN},
-        )
-        response.raise_for_status()
-        result = response.json()
+    )
+    response.raise_for_status()
+    result = response.json()
 
-        if result.get("success") is False:
-            raise RuntimeError(str(result))
+    if result.get("success") is False:
+        raise RuntimeError(str(result))
 
 
 @app.get("/")
