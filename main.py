@@ -133,14 +133,27 @@ async def register_max_webhook():
     }
     async with httpx.AsyncClient(
     timeout=20,
-    verify=ssl.create_default_context(),
-    trust_env=False,
-) as client:
-        response = await client.post(
-            f"{MAX_API}/subscriptions",
-            json=payload,
-            headers={"Authorization": BOT_TOKEN}
-        )
+        try:
+        async with httpx.AsyncClient(
+            timeout=20,
+            verify=ssl.create_default_context(
+                cafile=certifi.where()
+            ),
+            trust_env=False
+        ) as client:
 
-    print("Регистрация MAX:", response.status_code)
-    print("Ответ MAX:", response.text)
+            response = await client.post(
+                f"{MAX_API}/subscriptions",
+                json=payload,
+                headers={"Authorization": BOT_TOKEN}
+            )
+
+            print("Регистрация MAX:", response.status_code)
+            print("Ответ MAX:", response.text)
+
+    except Exception as e:
+        print(
+            "ОШИБКА РЕГИСТРАЦИИ WEBHOOK MAX:",
+            type(e).__name__,
+            str(e)
+        )
