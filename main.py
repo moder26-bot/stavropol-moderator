@@ -67,7 +67,8 @@ async def delete_message(message_id):
         raise RuntimeError("MAX_BOT_TOKEN не настроен")
 
     async with httpx.AsyncClient(
-    timeout=20
+    timeout=20,
+    verify=certifi.where()
 ) as client:
     
         response = await client.delete(
