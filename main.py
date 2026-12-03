@@ -129,14 +129,15 @@ async def register_max_webhook():
         "update_types": ["message_created"],
         "secret": WEBHOOK_SECRET
     }
-async with httpx.AsyncClient(
-    timeout=20,
-    verify=certifi.where()
-) as client:
+    async with httpx.AsyncClient(
+        timeout=20,
+        verify=certifi.where()
+    ) as client:
+        response = await client.post(
             f"{MAX_API}/subscriptions",
             json=payload,
             headers={"Authorization": BOT_TOKEN}
         )
 
-        print("Регистрация MAX:", response.status_code)
-        print("Ответ MAX:", response.text)
+    print("Регистрация MAX:", response.status_code)
+    print("Ответ MAX:", response.text)
