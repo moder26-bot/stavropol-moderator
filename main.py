@@ -62,12 +62,15 @@ def is_blocked(url):
     return False
 
 
-async def delete_message(message_id):
+async with httpx.AsyncClient(
+    timeout=15,
+    verify=certifi.where()
+) as client:
     if not BOT_TOKEN:
         raise RuntimeError("MAX_BOT_TOKEN не настроен")
 
     async with httpx.AsyncClient(
-    timeout=15,
+    timeout=20,
     verify=certifi.where()
 ) as client:
             f"{MAX_API}/messages",
