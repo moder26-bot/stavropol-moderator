@@ -68,7 +68,7 @@ async with httpx.AsyncClient(
 ) as client:
     if not BOT_TOKEN:
         raise RuntimeError("MAX_BOT_TOKEN не настроен")
-
+response = await client.delete(
     
             f"{MAX_API}/messages",
             params={"message_id": message_id},
