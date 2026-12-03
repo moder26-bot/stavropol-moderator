@@ -4,4 +4,5 @@ fastapi
 uvicorn[standard]
 httpx
 certifi
---upgrade-strategy eager
+
+certifi>=2025.1.31
