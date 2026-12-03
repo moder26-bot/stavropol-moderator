@@ -1,5 +1,5 @@
 import ssl
-
+import certifi
 import os
 import re
 import hmac
