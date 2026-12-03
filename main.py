@@ -69,7 +69,7 @@ async def delete_message(message_id):
     async with httpx.AsyncClient(
     timeout=20
 ) as client:
-    ) as client:
+    
         response = await client.delete(
             f"{MAX_API}/messages",
             params={"message_id": message_id},
