@@ -1,4 +1,4 @@
-import certifi
+import ssl
 
 import os
 import re
@@ -68,7 +68,10 @@ async def delete_message(message_id):
 
     async with httpx.AsyncClient(
     timeout=20,
-    verify=certifi.where()
+    verify=ssl.create_default_context(
+        cafile=certifi.where()
+    ),
+    trust_env=False
 ) as client:
     
         response = await client.delete(
