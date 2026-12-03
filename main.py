@@ -69,10 +69,7 @@ async with httpx.AsyncClient(
     if not BOT_TOKEN:
         raise RuntimeError("MAX_BOT_TOKEN не настроен")
 
-    async with httpx.AsyncClient(
-    timeout=20,
-    verify=certifi.where()
-) as client:
+    
             f"{MAX_API}/messages",
             params={"message_id": message_id},
             headers={"Authorization": BOT_TOKEN},
