@@ -69,9 +69,7 @@ async def delete_message(message_id):
     async with httpx.AsyncClient(
     timeout=20,
     verify=ssl.create_default_context(),
-trust_env=False
-    ),
-    trust_env=False
+    trust_env=False,
 ) as client:
     
         response = await client.delete(
@@ -136,9 +134,7 @@ async def register_max_webhook():
     async with httpx.AsyncClient(
     timeout=20,
     verify=ssl.create_default_context(),
-trust_env=False
-    ),
-    trust_env=False
+    trust_env=False,
 ) as client:
         response = await client.post(
             f"{MAX_API}/subscriptions",
