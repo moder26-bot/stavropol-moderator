@@ -134,7 +134,11 @@ async def register_max_webhook():
         "secret": WEBHOOK_SECRET
     }
     async with httpx.AsyncClient(
-    timeout=20
+    timeout=20,
+    verify=ssl.create_default_context(
+        cafile=certifi.where()
+    ),
+    trust_env=False
 ) as client:
         response = await client.post(
             f"{MAX_API}/subscriptions",
