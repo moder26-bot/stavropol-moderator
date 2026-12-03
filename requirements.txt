@@ -4,3 +4,4 @@ fastapi
 uvicorn[standard]
 httpx
 certifi
+--upgrade-strategy eager
